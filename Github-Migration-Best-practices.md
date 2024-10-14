@@ -25,7 +25,7 @@
   * Consider using Terraform or any IaC/Config as code to maintain repositories across organisation, It simplifies the management of RBAC, 
     Branch policies, repository standards across the organisation.
   * Terraform has github provider, this is also useful in context of using to create github secrets and pulling the secrets from remote vaults 
-    and injecting them as github secrets into the CI/CD pipelines.
+    and injecting them as github secrets into the CI/CD pipelines (If we are using Github actions).
 
                                   resource "github_repository" "example_repo" {
                                   name        = "example-repo"
