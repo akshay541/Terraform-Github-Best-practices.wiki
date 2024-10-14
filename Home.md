@@ -17,8 +17,6 @@ This approach brings several key benefits:
 
 By modularizing your Terraform code in this manner, you not only optimize infrastructure management but also accelerate CI workflows, resulting in faster, more reliable deployments across environments.
 
-[Implement dry in terraform code base](https://github.com/akshay541/Terraform-Github-Best-practices/tree/main/Terraform-best-practices/usage-of-dry)
-
 ## Applying the SOLID principles to Terraform coding styles can greatly improve the maintainability, scalability, and readability of your Infrastructure as Code (IaC).
 ### Single Responsibility Principle (SRP)
 Advantages of SRP:
