@@ -278,5 +278,7 @@ Several open-source and commercial tools are available that specialize in scanni
 
 * Maintain good PR standards using Pre-Commit Hooks and code quality tools in your repository. Ensure Small, Focused PRs with detailed summary and supporting documents.
 
+* Consider using tools like [terraformer](https://github.com/GoogleCloudPlatform/terraformer) to generate Terraform code for existing infrastructure. It might helpful for migrating large configuration into terraform with little effort and its a bit faster. We could consider modify the terraform code once we have a boilerplate of our existing infrastructure.
+
 
 
