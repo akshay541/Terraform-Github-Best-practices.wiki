@@ -26,6 +26,39 @@
     Branch policies, repository standards across the organisation.
   * Terraform has github provider, this is also useful in context of using to create github secrets and pulling the secrets from remote vaults 
     and injecting them as github secrets into the CI/CD pipelines.
+
+                                  resource "github_repository" "example_repo" {
+                                  name        = "example-repo"
+                                  description = "An example repository managed by Terraform"
+                                  visibility  = "private"  # Can also be "public"
+
+                                  # Enable issues, wiki, etc. for the repository
+                                  has_issues     = true
+                                  has_projects   = false
+                                  has_wiki       = false
+                                  allow_merge_commit = true
+                                  allow_rebase_merge = true
+                                  allow_squash_merge = true
+                                                 }
+                                  
+                                  resource "github_branch_protection_v3" "main_branch" {
+                                           repository_id   = github_repository.example_repo.node_id
+                                           pattern         = "main"  # Apply rules to the main branch
+                                           enforce_admins  = true  # Enforce branch rules on administrators
+  
+                                           required_pull_request_reviews {
+                                                         required_approving_review_count = 2
+                                                                         }
+
+                                           required_status_checks {
+                                                          strict   = true
+                                                          contexts = ["ci/test", "ci/build"]
+                                                                   }
+
+                                           required_signatures = true  # Require signed commits
+                                           allow_force_pushes  = false
+                                           allow_deletions     = false
+                                           }
   * Make sure to maintain authentication/authorization policies in place for all the repos in the organisation.
 
 ## RBAC and Branch protection
