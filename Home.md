@@ -1,8 +1,8 @@
 # Welcome to the Terraform-Github-Best-practices wiki!
 
-## Terraform best coding standards
+# Terraform best coding standards
 
-Modularize Your Code (Adopt DRY principle wherever possible in your IaC)
+## Modularize Your Code (Adopt DRY principle wherever possible in your IaC)
 
 * Modular Design involves breaking your Terraform configuration into reusable modules. This practice not only makes it easier to manage infrastructure at scale but also fosters efficiency, reusability, and testability.
 
