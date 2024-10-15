@@ -1,4 +1,4 @@
-# Welcome to the Terraform-Github-Best-practices wiki!
+# Welcome to the Terraform-Github-Best-practices
 
 # Terraform best coding standards
 
