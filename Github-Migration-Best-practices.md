@@ -59,7 +59,8 @@
                                            allow_force_pushes  = false
                                            allow_deletions     = false
                                            }
-  * Make sure to maintain authentication/authorization policies in place for all the repos in the organisation.
+  * Make sure to maintain authentication/authorization policies in place for all the repos in the organisation. Try to leverage github's OIDC 
+    identity (federated identity) wherever possible use IRSA or Managed identities for pipeline authentication setup.
 
 ## RBAC and Branch protection
  * Enable Branch Protection on Critical Branches: Always protect branches such as main, production, and develop to ensure they are stable 
