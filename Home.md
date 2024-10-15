@@ -15,7 +15,7 @@ This approach brings several key benefits:
 	3.	Efficiency in CI Pipelines: When child modules are thoroughly tested, root modules in your CI/CD pipelines will require fewer tests and validations. This significantly reduces CI testing time since the modules being used are pre-certified for correctness and policy adherence.
 	4.	Standardization: Using centrally managed and well-tested modules enforces standard practices across teams, ensuring consistency in infrastructure deployment.
 
-By modularizing your Terraform code in this manner, you not only optimize infrastructure management but also accelerate CI workflows, resulting in faster, more reliable deployments across environments.
+By modularizing your Terraform code in this manner, you not only optimize infrastructure management but also accelerate CI workflows, resulting in faster, more reliable deployments across environments. Use official Terraform registry modules wherever possible, azure rm provider supports almost all major resources through its official Terraform registry. If customization is required then go for creating custom modules which suits your system needs.
 
 ## Applying the SOLID principles to Terraform coding styles can greatly improve the maintainability, scalability, and readability of your Infrastructure as Code (IaC).
 ### Single Responsibility Principle (SRP)
@@ -260,13 +260,18 @@ Several open-source and commercial tools are available that specialize in scanni
 
 * Set TF_LOG=DEBUG or TF_LOG=TRACE for the most detailed logs. Remember to unset it or set it to TF_LOG=ERROR for production runs to avoid verbose output.
 
-* Review the plan before running terraform apply, especially in production environments. Use /tmp/dir to store all the local terraform plans, better way to do it is using hooks in local repo. This will make sure for each run the terraform will log the output to a specific directory and make sure you delete them frequently to reduce disk utilization.
+* Review the plan before running terraform apply, especially in production environments. Use /tmp/dir to store all the local terraform plans, better way to do it is using git hooks in local repo. This will make sure for each run the terraform will log the output to a specific directory and make sure you delete them frequently to reduce disk utilization.
 
 * Terraform builds a dependency graph (Directed acyclic graph) based on resource definitions. If resources are being created in the wrong order, you may need to explicitly define dependencies using the depends_on attribute. Use open source tools like blast radius, Graphviz, or Infracost is a popular tool for cost estimation with Terraform, but they also provide a way to generate visual dependency graphs. This helpful in documentation of our infrastructure as well.
 
 <img width="630" alt="Screenshot 2024-10-14 at 19 30 15" src="https://github.com/user-attachments/assets/321cf3fc-193c-45c8-a2a7-979286b5604f">
 
-* For dealing with Terraform destroy pipeline failures use `terraform apply -refresh=true` instead of `terraform state rm` for managing stale resources in the state file.
+* For dealing with Terraform destroy pipeline failures use `terraform apply -refresh=true` instead of `terraform state rm` for managing stale 
+  resources in the state file.
+
+* Employ drift detection mechanism to identify drifts early on before leading to incidents. We can use this as a cron pipeline running 
+  overnight everyday and pushing the failure logs to communication channels like (slack, emails). If you are a Terraform cloud or enterprise 
+  user you would get this feature out of the box.
 
 ## Terraform Workflow Improvements
 
@@ -277,6 +282,8 @@ Several open-source and commercial tools are available that specialize in scanni
 * Maintain good PR standards using Pre-Commit Hooks and code quality tools in your repository. Ensure Small, Focused PRs with detailed summary and supporting documents.
 
 * Consider using tools like [terraformer](https://github.com/GoogleCloudPlatform/terraformer) to generate Terraform code for existing infrastructure. It might helpful for migrating large configuration into terraform with little effort and its a bit faster. We could consider modify the terraform code once we have a boilerplate of our existing infrastructure.
+
+* Try to utilize terraform idempotency wherever possible, use this to deploy applications as well ex Terraform has helm provider we can easily use this to deploy applications into K8s using terraform. This enable's us to deploy entire system i.e application plus corresponding infrastructure using terraform make unified deployements and treating the platform as system which promotes immutability. 
 
 
 
