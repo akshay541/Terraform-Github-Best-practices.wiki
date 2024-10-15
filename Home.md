@@ -1,6 +1,6 @@
 # Welcome to the Terraform-Github-Best-practices
 
-# Terraform best coding standards
+# Terraform Best Practices and coding standards
 
 ## Modularize Your Code (Adopt DRY principle wherever possible in your IaC)
 
